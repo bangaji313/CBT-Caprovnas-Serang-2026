@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard — CBT Caprovnas Paskibraka 2026</title>
+  <link rel="stylesheet" href="src/css/style.css" />
+  <script>
+    (function () {
+      const t = localStorage.getItem('theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="page-rekap">
+
+  <div class="rekap-wrapper">
+
+    <!-- ===== HEADER HALAMAN ===== -->
+    <header class="rekap-header">
+      <div class="rekap-header__brand">
+        <span class="brand-mark">CBT</span>
+        <div>
+          <h1 class="rekap-header__title">Caprovnas Paskibraka 2026</h1>
+          <p class="rekap-header__sub">Panel Pelatih — Kota Serang</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== SECTION: INPUT PIN ===== -->
+    <section id="pin-section" class="pin-gate">
+      <div class="pin-card">
+        <div class="pin-icon" aria-hidden="true">🔒</div>
+        <h2 class="pin-title">Akses Pelatih</h2>
+        <p class="pin-desc">Masukkan PIN Pelatih untuk membuka data leaderboard.</p>
+
+        <form id="form-pin" class="pin-form" novalidate>
+          <div class="form-group">
+            <label class="form-label sr-only" for="input-pin">PIN Pelatih</label>
+            <input
+              id="input-pin"
+              class="form-control form-control--pin"
+              type="password"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="••••••"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Buka Leaderboard</button>
+        </form>
+      </div>
+    </section><!-- /pin-section -->
+
+    <!-- ===== SECTION: REKAP DATA ===== -->
+    <section id="rekap-section" class="rekap-panel" style="display:none;">
+
+      <!-- Leaderboard Header -->
+      <div class="leaderboard-header">
+        <div class="leaderboard-flag" aria-hidden="true">🇮🇩</div>
+        <h2 class="leaderboard-title">LEADERBOARD TRYOUT CAPROVNAS 2026</h2>
+        <p class="leaderboard-sub">
+          Kota Serang &nbsp;&middot;&nbsp; Real-time
+          &nbsp;&middot;&nbsp; <strong id="jumlah-peserta">0</strong> Peserta
+        </p>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="rekap-toolbar">
+        <div class="toolbar-left">
+          <input
+            id="search-peserta"
+            class="form-control form-control--sm"
+            type="search"
+            placeholder="🔍  Cari nama peserta..."
+            aria-label="Cari peserta"
+          />
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn--pdf" id="btn-download-pdf" title="Download PDF">
+            📄 <span>Download PDF</span>
+          </button>
+          <button class="btn btn--logout" id="btn-logout-rekap" title="Logout Pelatih">
+            🚨 <span>Logout Pelatih</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Leaderboard -->
+      <div class="table-wrapper">
+        <table class="rekap-table" id="rekap-table">
+          <thead>
+            <tr>
+              <th class="col-no"  scope="col">#</th>
+              <th scope="col">Nama Peserta</th>
+              <th scope="col">Sekolah</th>
+              <th class="col-skor" scope="col">TIU</th>
+              <th class="col-skor" scope="col">TWK</th>
+              <th class="col-skor col-total" scope="col">Total</th>
+              <th class="col-waktu" scope="col">Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="rekap-tbody">
+            <tr>
+              <td colspan="7" class="empty-cell">Memuat data...</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="tfoot-label">Rata-rata</td>
+              <td class="col-skor" id="avg-tiu">—</td>
+              <td class="col-skor" id="avg-twk">—</td>
+              <td class="col-skor col-total" id="avg-total">—</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div><!-- /table-wrapper -->
+
+    </section><!-- /rekap-section -->
+
+  </div><!-- /rekap-wrapper -->
+
+  <script type="module" src="src/js/rekap.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try Out Caprovnas 2026</title>
+  <link rel="stylesheet" href="src/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Terapkan tema sebelum CSS render untuk hindari flash -->
+  <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+</head>
+<body class="page-exam">
+
+  <!-- ===== HEADER ===== -->
+  <header class="exam-header">
+    <div class="exam-header__left">
+      <div class="exam-header__brand">
+        <span class="brand-mark">CBT</span>
+        <span class="brand-name">Try Out Caprovnas 2026</span>
+      </div>
+      <span class="exam-kategori-badge" id="kategori-badge">TIU</span>
+    </div>
+
+    <div class="exam-header__right">
+      <div class="timer-box" id="timer-box">
+        <svg class="timer-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span id="timer">60:00</span>
+      </div>
+      <button class="btn btn--danger" id="btn-kumpulkan">Kumpulkan Ujian</button>
+      <button class="btn btn-theme-toggle" id="theme-toggle" title="Ganti tema">🌙</button>
+      <button class="btn btn--logout" id="btn-logout" title="Keluar">🚨 <span>Logout</span></button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="exam-layout">
+
+    <!-- ===== AREA SOAL (KIRI) ===== -->
+    <section class="exam-question-panel">
+
+      <!-- Nomor & meta soal -->
+      <div class="question-meta">
+        <span class="question-number" id="question-number">Soal 1 dari 40</span>
+        <button class="btn btn--flag" id="btn-flag" title="Tandai soal ini">⚑ Tandai</button>
+      </div>
+
+      <!-- Teks pertanyaan -->
+      <div class="question-text" id="question-text">Memuat soal...</div>
+
+      <!-- Pilihan ganda — dibuat dinamis oleh JS -->
+      <div class="option-list" id="option-list"></div>
+
+      <!-- Navigasi bawah soal -->
+      <div class="question-nav">
+        <button class="btn btn--outline" id="btn-prev">&#8592; Sebelumnya</button>
+        <button class="btn btn--primary" id="btn-next">Berikutnya &#8594;</button>
+        <button class="btn btn--submit" id="btn-submit-footer">Kumpulkan Ujian</button>
+      </div>
+
+    </section>
+
+    <!-- ===== PANEL NAVIGASI NOMOR (KANAN) ===== -->
+    <aside class="exam-nav-panel">
+
+      <!-- Toggle untuk mobile -->
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel-body">
+        ☰ Navigasi Soal
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      <div class="nav-panel-body" id="nav-panel-body">
+        <h2 class="nav-panel__title">Navigasi Soal</h2>
+
+        <!-- Legenda -->
+        <ul class="nav-legend">
+          <li><span class="nav-dot nav-dot--answered"></span>Dijawab</li>
+          <li><span class="nav-dot nav-dot--current"></span>Aktif</li>
+          <li><span class="nav-dot nav-dot--flagged"></span>Ditandai</li>
+          <li><span class="nav-dot nav-dot--unanswered"></span>Belum</li>
+        </ul>
+
+        <!-- Progress bar -->
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+          <span class="progress-label" id="progress-label">0 / 40 dijawab</span>
+        </div>
+
+        <!-- Grid 40 nomor — dibuat dinamis oleh JS -->
+        <div class="nav-grid" id="nav-grid"></div>
+
+        <!-- Ringkasan per kategori -->
+        <div class="nav-summary">
+          <div class="nav-summary__item">
+            <span class="nav-summary__cat">TIU</span>
+            <span id="summary-tiu">0/20</span>
+          </div>
+          <div class="nav-summary__item">
+            <span class="nav-summary__cat">TWK</span>
+            <span id="summary-twk">0/20</span>
+          </div>
+        </div>
+
+      </div><!-- /nav-panel-body -->
+    </aside>
+
+  </main>
+
+  <!-- ===== MODAL KONFIRMASI KUMPULKAN ===== -->
+  <div class="modal-overlay" id="modal-kumpulkan" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-title">Kumpulkan Ujian?</h2>
+      <p class="modal-body">
+        Soal belum dijawab: <strong id="modal-unanswered" class="text-red">0</strong><br>
+        <span id="modal-flagged-info"></span>
+        Yakin ingin mengakhiri dan mengumpulkan jawaban?
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn--outline" id="btn-modal-cancel">Batal</button>
+        <button class="btn btn--danger" id="btn-modal-confirm">Ya, Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/js/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasil Ujian — CBT Caprovnas Paskibraka 2026</title>
+  <link rel="stylesheet" href="src/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Terapkan tema sebelum CSS render untuk hindari flash -->
+  <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+</head>
+<body class="page-hasil">
+
+  <!-- Tombol toggle tema (fixed pojok kanan atas) -->
+  <button class="btn btn-theme-toggle theme-toggle-float" id="theme-toggle" title="Ganti tema">🌙</button>
+  <button class="btn btn--logout logout-float" id="btn-logout" title="Keluar">🚨 <span>Logout</span></button>
+
+  <div class="hasil-wrapper">
+
+    <!-- ===== CARD UTAMA HASIL ===== -->
+    <div class="hasil-card" id="hasil-card">
+
+      <!-- Banner dekorasi bendera -->
+      <div class="hasil-banner">
+        <div class="banner-stripe banner-stripe--red"></div>
+        <div class="banner-stripe banner-stripe--white"></div>
+      </div>
+
+      <!-- Ikon & ucapan -->
+      <div class="hasil-hero">
+        <div class="hasil-icon" id="hasil-icon" aria-hidden="true">🎖️</div>
+        <h1 class="hasil-title" id="hasil-title">Selamat!</h1>
+        <h3 class="peserta-nama" id="nama-peserta" style="margin-top:.5rem;">—</h3>
+        <p class="hasil-subtitle" id="hasil-subtitle">
+          Anda telah menyelesaikan seleksi<br/>
+          <strong>Caprovnas Paskibraka 2026 – Kota Serang</strong>
+        </p>
+      </div>
+
+      <!-- Info peserta -->
+      <div class="hasil-peserta">
+        <span class="peserta-nama" id="hasil-nama">—</span>
+        <span class="peserta-sekolah" id="hasil-sekolah">—</span>
+      </div>
+
+      <!-- ===== GRID SKOR ===== -->
+      <div class="skor-grid">
+
+        <div class="skor-card skor-card--tiu">
+          <span class="skor-card__label">Tes Intelegensia Umum</span>
+          <span class="skor-card__abbr">TIU</span>
+          <span class="skor-card__value" id="skor-tiu">—</span>
+          <span class="skor-card__detail" id="detail-tiu">0 benar dari 20 soal</span>
+        </div>
+
+        <div class="skor-card skor-card--twk">
+          <span class="skor-card__label">Tes Wawasan Kebangsaan</span>
+          <span class="skor-card__abbr">TWK</span>
+          <span class="skor-card__value" id="skor-twk">—</span>
+          <span class="skor-card__detail" id="detail-twk">0 benar dari 20 soal</span>
+        </div>
+
+        <div class="skor-card skor-card--total">
+          <span class="skor-card__label">Total Skor</span>
+          <span class="skor-card__abbr">TOTAL</span>
+          <span class="skor-card__value" id="skor-total">—</span>
+          <span class="skor-card__detail" id="detail-waktu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Waktu: <span id="waktu-tempuh">—</span>
+          </span>
+        </div>
+
+      </div><!-- /skor-grid -->
+
+      <!-- Status kelulusan -->
+      <div class="hasil-status" id="hasil-status" aria-live="polite">
+        <!-- Diisi oleh JS: "LULUS SELEKSI" atau "BELUM MEMENUHI NILAI" -->
+      </div>
+
+      <!-- Aksi -->
+      <div class="hasil-actions">
+        <button class="btn btn--outline" id="btn-review">
+          📝 Review Hasil
+        </button>
+        <a class="btn btn--primary" href="index.html">Kembali ke Beranda</a>
+      </div>
+
+    </div><!-- /hasil-card -->
+
+    <footer class="hasil-footer">
+      <p>Panitia Paskibraka Kota Serang &copy; 2026</p>
+    </footer>
+
+  </div><!-- /hasil-wrapper -->
+
+  <script type="module" src="src/js/hasil.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instruksi Ujian — CBT Caprovnas Paskibraka 2026</title>
+  <link rel="stylesheet" href="src/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Terapkan tema sebelum CSS render untuk hindari flash -->
+  <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+</head>
+<body class="page-login">
+
+  <div class="login-wrapper" style="max-width: 640px;">
+
+    <!-- Badge dekorasi -->
+    <div class="login-badge">
+      <div class="badge-stripe badge-stripe--red"></div>
+      <div class="badge-stripe badge-stripe--white"></div>
+      <span class="badge-icon">🏅</span>
+      <div class="badge-stripe badge-stripe--white"></div>
+      <div class="badge-stripe badge-stripe--red"></div>
+    </div>
+
+    <!-- Card instruksi -->
+    <div class="instruction-card">
+
+      <div class="instruction-card__header">
+        <h1 class="instruction-card__title">Tata Tertib &amp; Instruksi Ujian</h1>
+        <p class="instruction-card__subtitle">
+          Try Out Caprovnas Paskibraka Kota Serang 2026
+        </p>
+      </div>
+
+      <!-- Sapaan nama peserta -->
+      <p class="instruction-card__greeting" id="greeting">Halo, Peserta! 👋</p>
+
+      <!-- Daftar instruksi -->
+      <ul class="instruction-list">
+        <li>
+          <span class="instr-icon">⏱️</span>
+          <span><strong>Durasi Ujian:</strong> 60 Menit. Waktu mulai menghitung mundur tepat setelah tombol di bawah ditekan.</span>
+        </li>
+        <li>
+          <span class="instr-icon">📝</span>
+          <span><strong>Jumlah Soal:</strong> 40 Soal — 20 soal <strong>TIU</strong> (Tes Intelegensia Umum) dan 20 soal <strong>TWK</strong> (Tes Wawasan Kebangsaan).</span>
+        </li>
+        <li>
+          <span class="instr-icon">✅</span>
+          <span><strong>Sistem Penilaian:</strong> Jawaban benar mendapat <strong>+5 poin</strong>. Jawaban salah atau dikosongkan mendapat <strong>0 poin</strong>. Tidak ada pengurangan nilai.</span>
+        </li>
+        <li>
+          <span class="instr-icon">🚩</span>
+          <span><strong>Tandai Soal:</strong> Gunakan tombol <em>Tandai</em> untuk menandai soal yang ingin ditinjau kembali sebelum dikumpulkan.</span>
+        </li>
+        <li>
+          <span class="instr-icon">⚠️</span>
+          <span><strong>Perhatian:</strong> Jika waktu habis, jawaban akan <strong>otomatis terkumpul</strong>. Pastikan koneksi internet stabil selama ujian berlangsung.</span>
+        </li>
+      </ul>
+
+      <!-- Tombol mulai -->
+      <button class="btn--mulai" id="btn-mulai">
+        🚀 MULAI UJIAN SEKARANG
+      </button>
+
+    </div><!-- /instruction-card -->
+
+    <footer class="login-footer">
+      Panitia Paskibraka Kota Serang &copy; 2026
+    </footer>
+
+  </div>
+
+  <script type="module" src="src/js/instruksi.js"></script>
+</body>
+</html>

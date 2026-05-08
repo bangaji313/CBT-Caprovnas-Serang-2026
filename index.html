@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — CBT Caprovnas Paskibraka 2026</title>
+  <link rel="stylesheet" href="src/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="page-login">
+
+  <div class="login-wrapper">
+
+    <!-- ===== HERO BADGE ===== -->
+    <div class="login-badge">
+      <div class="badge-stripe badge-stripe--red"></div>
+      <div class="badge-stripe badge-stripe--white"></div>
+      <span class="badge-icon">🏳️</span>
+    </div>
+
+    <!-- ===== CARD LOGIN ===== -->
+    <div class="login-card">
+      <header class="login-card__header">
+        <h1 class="login-card__title">CAPROVNAS 2026</h1>
+        <p class="login-card__subtitle">Calon Pasukan Pengibar Bendera Nasional<br/>Kota Serang — Banten</p>
+      </header>
+
+      <form id="form-login" class="login-form" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="input-email">Email Peserta</label>
+          <input
+            id="input-email"
+            class="form-control"
+            type="email"
+            placeholder="nama@email.com"
+            autocomplete="email"
+            required
+          />
+          <span class="form-error" id="error-email" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-password">Password</label>
+          <div class="input-wrapper">
+            <input
+              id="input-password"
+              class="form-control"
+              type="password"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="btn-toggle-pw" id="btn-toggle-pw" aria-label="Tampilkan password">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="form-error" id="error-password" aria-live="polite"></span>
+        </div>
+
+        <div class="form-status" id="form-status" aria-live="assertive"></div>
+
+        <button type="submit" class="btn btn--primary btn--full" id="btn-login">
+          <span class="btn__label">Masuk</span>
+          <span class="btn__spinner" hidden></span>
+        </button>
+
+      </form>
+    </div>
+
+    <footer class="login-footer">
+      <p>Panitia Paskibraka Kota Serang &copy; 2026</p>
+    </footer>
+
+  </div><!-- /login-wrapper -->
+
+  <script type="module" src="src/js/auth.js"></script>
+</body>
+</html>
